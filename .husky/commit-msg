@@ -1,0 +1,46 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+commit_msg_file="$1"
+commit_msg=$(cat "$commit_msg_file")
+
+# Allow merge commits and GitHub squash commits to pass
+if echo "$commit_msg" | grep -qE '^Merge |^#'; then
+  exit 0
+fi
+
+valid_types="feat|fix|chore|refactor|docs|style|test|perf|ci|build|revert"
+
+# Check for leading space
+if echo "$commit_msg" | grep -qE '^ '; then
+  echo "❌ Commit message should not start with a space."
+  exit 1
+fi
+
+# Check type
+if ! echo "$commit_msg" | grep -qE "^($valid_types)(\([a-z0-9\-]+\))?: "; then
+  echo "❌ Commit message must start with a valid type (e.g., feat, fix) and optional scope."
+  exit 1
+fi
+
+# Check description starts with lowercase
+if ! echo "$commit_msg" | grep -qE "^($valid_types)(\([a-z0-9\-]+\))?: [a-z]"; then
+  echo "❌ Description must start with a lowercase letter."
+  exit 1
+fi
+
+# Check summary length (max 50 chars)
+summary=$(echo "$commit_msg" | head -n1)
+if [ ${#summary} -gt 50 ]; then
+  echo "❌ Summary line must be 50 characters or less."
+  exit 1
+fi
+
+# Check for trailing period
+if echo "$commit_msg" | grep -qE '\.$'; then
+  echo "❌ Do not end the summary line with a period."
+  exit 1
+fi
+
+# If all checks pass, exit 0
+exit 0

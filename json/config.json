@@ -1,0 +1,67 @@
+{
+	"core": {
+		"appName": "Sporran backend",
+		"appVersion": "0.1",
+		"developers": "kaiFoundry and co"
+	},
+	"essentials": {
+		"allow_db_config": true,
+		"loggerTimeFormat": "YYYY-MM-DD hh:mm:ss.SSS A",
+		"db_pool_config": {
+			"max": 5,
+			"min": 0,
+			"acquire": 30000,
+			"idle": 10000
+		},
+		"env_files": {
+			"production": ".production",
+			"development": ".development"
+		},
+		"jwt_expire": "1h"
+	},
+	"services_running": {
+		"auth_service": true,
+		"admin_service": true,
+		"app_store_service": true,
+		"app_management_service": true,
+		"wallet_service": true,
+		"support_service": true,
+		"user_app_manager": true,
+		"referral_service": true
+	},
+	"queues": {
+		"auth_service": {
+			"queue_moksh": "d71aeef8fe77",
+			"queue_rasa": "0ccd6b6ffb8b",
+			"groupId": "auth-group"
+		},
+		"app_store_service": {
+			"queue_appstore": "a39c1d4b2f6e",
+			"groupId": "user-group"
+		},
+		"admin_service": {
+			"queue_admin": "a90c1dbkth",
+			"groupId": "admin-group"
+		},
+		"app_management_service": {
+			"queue_manangement": "aq134l31ln1",
+			"groupId": "app-management-service"
+		},
+		"wallet_service": {
+			"queue_wallet": "aq1l42311lk",
+			"groupId": "wallet-service"
+		},
+		"support_service": {
+			"queue_support": "aq134231131",
+			"groupId": "support-service"
+		},
+		"user_app_manager": {
+			"queue_user_app_manager": "kq134231131",
+			"groupId": "user-app-manager-service"
+		},
+		"referral_service": {
+			"queue_manangement": "jq134231131",
+			"groupId": "referral-service"
+		}
+	}
+}

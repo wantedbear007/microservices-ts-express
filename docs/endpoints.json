@@ -1,0 +1,87 @@
+{
+	"AuthService": {
+		"endpoints": [
+			"registerUserAccount",
+			"registerDeveloperAccount",
+			"createUser",
+			"createAccount",
+			"requestUserAccountDeletion",
+			"requestDeveloperAccountDeletion",
+			"getUserProfile",
+			"updateUserProfile",
+			"getAllUsers",
+			"updateUser",
+			"deleteUser"
+		]
+	},
+	"AppStoreService": {
+		"endpoints": [
+			"fetchAppsByCategory",
+			"searchAppsByKeyword",
+			"getHomeScreenContent",
+			"getAppById",
+			"getAppDetails",
+			"getAppDataById",
+			"getAppDeveloperDetails",
+			"getAppRatingSummary",
+			"submitAppRating",
+			"getAppLicenseInfo",
+			"getAppCategories",
+			"createAppCategory",
+			"updateAppCategory",
+			"deleteAppCategory",
+			"moderateAppReviews"
+		]
+	},
+	"AppManagementService": {
+		"endpoints": [
+			"createAppListing",
+			"removeAppListing",
+			"getMyAppListings",
+			"getMyAppReviews",
+			"submitAppUpdate",
+			"unlistApp",
+			"submitAppForVerification",
+			"getAppVerificationStatus",
+			"getAppsMatrixSummary",
+			"getAppMatrixDetail"
+		]
+	},
+	"AdminService": {
+		"endpoints": [
+			"approveAppSubmission",
+			"getAppMetadata",
+			"getUserReports",
+			"getAllSupportRequests",
+			"getAccountDeletionRequests",
+			"broadcastMessageToUsers",
+			"broadcastMessageToDevelopers",
+			"getUserAdminNotes",
+			"addUserAdminNote"
+		]
+	},
+	"WalletService": {
+		"endpoints": [
+			"getUserWallets",
+			"getLinkedAccounts",
+			"setWalletTransactionLimit",
+			"getWalletTransactionLimit"
+		]
+	},
+	"SupportService": {
+		"endpoints": [
+			"submitSupportTicket",
+			"submitAppBugReport",
+			"submitAppFeatureRequest",
+			"createSupportTicket",
+			"getMySupportTickets",
+			"getUserFeatureRequests"
+		]
+	},
+	"UserAppManager": {
+		"endpoints": ["getUserInstalledApps", "uninstallApp", "getUserDataOverview"]
+	},
+	"ReferralService": {
+		"endpoints": ["createAdminReferralCode"]
+	}
+}

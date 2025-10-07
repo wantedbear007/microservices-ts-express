@@ -1,0 +1,36 @@
+{
+	"info": {
+		"config": {
+			"env": "Failed to load env"
+		},
+		"JWT" :  {
+			"invalid_jwt": "Invalid JWT token"
+		},
+		"service": {
+			"auth_service": "@authService(Stack): ",
+			"app_store_service": "@app_store_service(Stack):",
+			"admin_service": "@admin_service(Stack):",
+			"app_management_service": "@app_management_service(Stack):",
+			"wallet_service": "@wallet_service(Stack):",
+			"support_service": "@support_service(Stack):",
+			"user_app_manager": "@user_app_manager(Stack):",
+			"referral_service": "@referral_service(Stack):",
+			"kafka": "connection successful",
+			"kafka_not_connected": "kafka not initialized"
+		},
+		"database": {
+			"db_connection_close": "Database connection closed",
+			"db_connection_close_failed": "Closing Database connection failed",
+			"db_auth_sucess": "Database sucessfully authenticated"
+		},
+		"queue": {
+			"instance_created": "Queue instance is created",
+			"instance_already_exists": "Queue instance is already created",
+			"instance_dont_exist": "Queue instance is not created"
+		},
+		"redis": {
+			"connection": "Redis connected",
+			"connection_failed": "Redis connection"
+		}
+	}
+}
